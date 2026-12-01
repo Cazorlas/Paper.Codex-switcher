@@ -7,6 +7,11 @@ sources:
   - code: src/codex_compat.rs
   - code: src/auth.rs
   - code: src/app_server.rs
+  - code: src/launch.rs
+  - code: src/usage/scoring.rs
+  - code: src/output.rs
+  - code: src/tui/ui.rs
+  - code: src/tui/menu.rs
   - code: src/rollout_lookup.rs
   - code: tests/test_launch_passthrough.rs
   - code: .github/workflows/health.yml
@@ -73,9 +78,10 @@ The per-version findings live in [[codex-compatibility]], and the work record in
 > and the push is rejected. Rebase, rebuild with `--locked`, rerun the tests, then tag.
 > Never move a tag that has already published to npm; bump instead.
 
-> ⚠️ `RateLimitWindow.used_percent` can exceed 100 since Codex 0.172. Every
+> ⚠️ `RateLimitWindow.used_percent` is documented as able to exceed 100 as of
+> Codex 0.172 (doc comment in the 0.170..0.172 diff; not seen live). Every
 > `100.0 - used` in `src/usage/scoring.rs`, `src/output.rs` and `src/tui/` must stay
-> clamped or guarded by `used >= 100.0`.
+> clamped, guarded by `used >= 100.0`, or only pick a color (`remaining_color`).
 
 > ⚠️ On this machine the full test suite at default parallelism can exhaust the paging
 > file (os error 1455). Run `cargo test --locked -j 2` with the

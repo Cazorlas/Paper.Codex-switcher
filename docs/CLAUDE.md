@@ -140,7 +140,7 @@ regular expression (for example `fastlane|docker compose .* up|npm publish`). Wh
 agent runs a matching command, the commit hook says `/docs-sync` is due. Leave it empty if
 there are none.
 
-release-commands: git push origin v[0-9]|npm publish
+release-commands: git push( -[^ ]+)* origin v[0-9]|npm publish
 
 ## Security
 
