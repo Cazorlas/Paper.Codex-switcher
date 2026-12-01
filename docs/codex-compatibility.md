@@ -1,3 +1,15 @@
+---
+title: Codex compatibility
+type: reference
+created: 2026-10-14
+updated: 2026-12-01
+sources:
+  - code: src/codex_compat.rs
+  - code: assets/upstream-codex/NOTICE.md
+  - ext: https://github.com/openai/codex/releases
+verified_at: 24021f6
+---
+
 # Codex compatibility
 
 Checked 2026-12-01. The latest stable OpenAI Codex CLI release and npm
