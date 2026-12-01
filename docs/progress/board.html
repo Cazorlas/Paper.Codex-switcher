@@ -11,6 +11,15 @@ h1{font-size:20px}article{border:1px solid var(--line);border-radius:8px;padding
 code{font-size:13px;word-break:break-word}
 </style></head><body>
 <h1>Paper.Codex-switcher - progress</h1>
+<article id="codex-172-1025">
+<h2>Codex 0.172.0 baseline, release 1.0.25</h2>
+<small>Started 2026-12-01</small>
+<p>Health issue #31 reported Codex 0.172.0 above the verified 0.170. Upstream rust-v0.170.0..rust-v0.172.0 reviewed from source: prompt.md unchanged, token data/storage and OAuth client unchanged, /wham/usage client unchanged (used_percent may exceed 100, already handled), rollout head and daemon crate unchanged, catalog adds only optional fields.</p>
+<ul>
+<li class="s done">ALIGNED_CODEX_VERSION and VERIFIED_CODEX_MINOR raised to 0.172.0 / 172; README, NOTICE and compatibility doc updated.</li>
+<li class="s done">Local codex 0.172.0 --help has <code>--no-daemon</code>, <code>resume [SESSION_ID]</code>, <code>resume --last</code>, <code>app-server daemon version/restart</code>.</li>
+</ul>
+</article>
 <article id="codex-170-1024">
 <h2>Codex 0.170.0 baseline, auto-swap resume by id, limited-account wait, release 1.0.24</h2>
 <small>Started 2026-11-19</small>

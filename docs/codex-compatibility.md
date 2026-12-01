@@ -1,8 +1,8 @@
 # Codex compatibility
 
-Checked 2026-11-19. The latest stable OpenAI Codex CLI release and npm
-`@openai/codex@latest` both resolve to **0.170.0**; the local PATH CLI is
-0.167.2. The switcher's minimum remains **0.159.2**.
+Checked 2026-12-01. The latest stable OpenAI Codex CLI release and npm
+`@openai/codex@latest` both resolve to **0.172.0**; the local PATH CLI is
+0.172.0. The switcher's minimum remains **0.159.2**.
 
 ## Relevant upstream updates
 
@@ -17,11 +17,13 @@ Checked 2026-11-19. The latest stable OpenAI Codex CLI release and npm
 - [0.168.0](https://github.com/openai/codex/releases/tag/rust-v0.168.0): **local history, `resume --last` and the resume picker only show threads created by the signed-in ChatGPT account** ([#58918](https://github.com/openai/codex/pull/58918)). Older threads stay shared; resume by thread id still works. `launch --auto-swap` therefore resumes by id since v1.0.24.
 - [0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) / 0.169.1: app-server docs for listing models or authorizing a gateway per provider.
 - [0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0): realtime voice WebRTC, MCP OAuth races fixed, Windows atomic file replacement fixed.
+- [0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0): GPT-6.2 Sol (default) and Astra in the catalogs; TUI workspace on by default; `codex exec --remote <ADDR>`; `/rc` and `/remote`.
+- [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0): `codex exec resume` restores saved sandbox permissions and working directory; provider errors name the API spend limit reached; Code Mode uses gRPC.
 - The [official product changelog](https://learn.chatgpt.com/docs/changelog) announces GPT-6.1 Sol Ultrafast on 2026-10-08. Availability depends on plan and workspace settings; this update does not force a model or service tier.
 
 ## Repository changes
 
-The transport fallback and `doctor.aligned_version` use 0.163.0. A detected
+The transport fallback and `doctor.aligned_version` use 0.172.0. A detected
 CLI version still supplies the HTTP client version; the fallback applies only
 when the version cannot be determined. Launch still rejects versions below
 0.159.2 and unknown versions.
@@ -82,6 +84,30 @@ byte-identical (SHA-256 `ac8ae107...0559807`). Auth-relevant changes:
   `used_fallback_model_metadata` (never serialized) was removed.
 - 0.170.0's CLI still has `--no-daemon`, `resume --last` and
   `app-server daemon restart` (checked with `--help` of the npm package).
+
+### 0.170.0 -> 0.172.0 (2026-12-01)
+
+Tags `29eb79e9` -> `3d86e43b`. `codex-rs/models-manager/prompt.md` is
+unchanged. Nothing the switcher depends on changed:
+
+- `login/src/auth` token data and file storage are unchanged (only
+  workload identity changed); `login/src/lib.rs` only re-exports a type.
+  Device-code login can send an optional `resource` parameter for other
+  authorization servers; the ChatGPT client id, issuer and token endpoint are
+  unchanged.
+- `backend-client` only adds an audio transcription call; the `/wham/usage`
+  client and payload types are unchanged. `RateLimitWindow.used_percent` is
+  now documented as able to exceed 100; the switcher already treats >= 100 as
+  exhausted and clamps remaining and bars at 0. New spend-limit error codes
+  (`ApiKeySpendLimitExceeded` and others) apply to API-key providers.
+- Rollout files keep the same `session_meta` head and `sessions/` layout;
+  the cold-rollout `.jsonl.zst` compression (already in 0.170, files older
+  than 7 days) does not touch the fresh rollout `launch --auto-swap` reads.
+- `app-server-daemon` is unchanged; `app-server daemon version`, `restart`,
+  `--no-daemon`, `resume [SESSION_ID]` and `resume --last` are present in
+  0.172.0's `--help`.
+- Catalog structs only add optional, serde-defaulted fields
+  (`multi_agent_tools_in_code_mode`, `daybreak_availability`).
 
 ## Validation
 
