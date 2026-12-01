@@ -17,7 +17,7 @@ Lưu nhiều tài khoản Codex, xem hạn mức 5 giờ và hạn mức tuần 
 - Lưu, nhập, đổi tên và xóa (có thể khôi phục) tài khoản; đổi theo tên, theo số thứ tự, hoặc tự chọn tài khoản tốt nhất.
 - Bảng hạn mức (lệnh `list` và giao diện `tui`) cho cửa sổ 5h và 7d, hiện **phần trăm đã dùng** (tăng dần khi bạn làm việc; xanh dưới 70%, vàng từ 70%, đỏ từ 90%), gói đang dùng, thẻ reset, và ngày gói hết hạn (cột `Plan until`, màu vàng khi còn 7 ngày hoặc ít hơn).
 - **`auto`**: vòng lặp tự đổi tài khoản khi tài khoản đang dùng gần hết hạn mức (để cửa sổ mở, thu nhỏ lại).
-- **`launch --auto-swap`**: chạy Codex và, khi chạm ngưỡng, khởi động lại phiên bằng tài khoản khác với `codex resume --last`.
+- **`launch --auto-swap`**: chạy Codex và, khi chạm ngưỡng, khởi động lại phiên bằng tài khoản khác với `codex resume <thread-id>`.
 - **`status --short`**: một dòng cho thanh trạng thái hoặc dấu nhắc lệnh, ví dụ `paperengineer05 5h 22% 7d 47%`.
 - Nhà cung cấp API tùy chỉnh (beta), proxy, xuất JSON.
 - Windows, macOS và Linux.
@@ -163,7 +163,7 @@ Các phiên Codex đang chạy giữ thông tin đăng nhập lúc chúng khởi
 paper-codex-switch launch --auto-swap [--swap-threshold 85] [-- tham số của codex]
 ```
 
-Khi chạm ngưỡng, nó dừng Codex (cả các lệnh Codex đang chạy) và chạy lại bằng tài khoản tốt hơn với `codex resume --last`. Lượt đang chạy dở bị mất, cuộc trò chuyện được nối lại.
+Khi chạm ngưỡng, nó dừng Codex (cả các lệnh Codex đang chạy) và chạy lại bằng tài khoản tốt hơn với `codex resume <thread-id>`, đúng thread phiên đang chạy (tìm từ rollout Codex ghi trong cùng thư mục). Từ Codex 0.168, `resume --last` chỉ thấy thread của tài khoản đang đăng nhập, nên chỉ dùng khi không tìm được thread id. Lượt đang chạy dở bị mất, cuộc trò chuyện được nối lại.
 
 ### Giữ cho nó chạy
 

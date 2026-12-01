@@ -324,7 +324,7 @@ Examples:
         #[arg(long)]
         model: Option<String>,
         /// ChatGPT profiles only: watch this session's quota and, at the threshold,
-        /// restart Codex on a better account with `resume --last`
+        /// restart Codex on a better account with `resume <thread-id>` (`resume --last` if no thread is found)
         #[arg(long)]
         auto_swap: bool,
         /// Used percent that triggers --auto-swap

@@ -17,7 +17,7 @@ Save several Codex logins, see every account's 5-hour and weekly quota in one da
 - Save, import, rename and recoverably delete Codex profiles; switch by name, by number, or to the best account automatically.
 - Usage dashboard (CLI `list` and interactive `tui`) for the 5h and 7d windows, shown as the percent **used** (it goes up as you work; green below 70%, yellow from 70%, red from 90%), plan, reset cards, and the date each plan runs until (`Plan until`, yellow in the last 7 days).
 - **`auto`**: loop that switches accounts when the active one nears its limit (leave the window open, minimized).
-- **`launch --auto-swap`**: run Codex and, at the threshold, restart the session on a better account with `codex resume --last`.
+- **`launch --auto-swap`**: run Codex and, at the threshold, restart the session on a better account with `codex resume <thread-id>`.
 - **`status --short`**: one line for a shell prompt or status line, e.g. `paperengineer05 5h 22% 7d 47%`.
 - Custom Responses-compatible API providers (beta), proxies, JSON output.
 - Windows, macOS and Linux.
@@ -164,7 +164,7 @@ Already-running Codex sessions keep the credentials they started with; the swap 
 paper-codex-switch launch --auto-swap [--swap-threshold 85] [-- codex args]
 ```
 
-At the threshold it stops Codex and starts it again on the better account with `codex resume --last`. The turn that was in flight is lost, the conversation is resumed.
+At the threshold it stops Codex and starts it again on the better account with `codex resume <thread-id>`, the thread the session was running (found from the rollout Codex wrote in the same folder). Since Codex 0.168, `resume --last` only sees the signed-in account's threads, so it is used only when no thread id is found. The turn that was in flight is lost, the conversation is resumed.
 
 ### Keeping it running
 

@@ -70,7 +70,8 @@ def body(text: str) -> str:
 def git(root: Path, *args: str, stdin: str = "") -> str:
     try:
         return subprocess.run(["git", "-C", str(root), *args], input=stdin,
-                              capture_output=True, text=True, check=True).stdout.strip()
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", check=True).stdout.strip()
     except Exception:
         return ""
 

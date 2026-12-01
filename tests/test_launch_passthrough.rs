@@ -1808,7 +1808,7 @@ fn provider_resume_serializes_same_run_but_allows_a_new_run() {
         &log,
         &["launch", "openrouter", "resume", "locked-history"],
     )
-    .env("CS_FAKE_CODEX_SLEEP", "2")
+    .env("CS_FAKE_CODEX_SLEEP", "6")
     .spawn()
     .unwrap();
     wait_for_launch_count(&log, 2);
@@ -1823,7 +1823,9 @@ fn provider_resume_serializes_same_run_but_allows_a_new_run() {
     let elapsed = started.elapsed();
     assert!(!duplicate.status.success());
     assert!(
-        elapsed < Duration::from_millis(1500),
+        // Waiting for the lock would take most of the 6 s the first run holds it;
+        // 4 s leaves room for a slow fake-codex probe on a loaded Windows runner.
+        elapsed < Duration::from_secs(4),
         "same-run resume waited {elapsed:?}"
     );
 
