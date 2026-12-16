@@ -2,7 +2,7 @@
 title: Codex compatibility
 type: reference
 created: 2026-10-14
-updated: 2026-12-01
+updated: 2026-12-16
 sources:
   - code: src/codex_compat.rs
   - code: assets/upstream-codex/NOTICE.md
@@ -12,9 +12,9 @@ verified_at: 24021f6
 
 # Codex compatibility
 
-Checked 2026-12-01. The latest stable OpenAI Codex CLI release and npm
-`@openai/codex@latest` both resolve to **0.172.0**; the local PATH CLI is
-0.172.0. The switcher's minimum remains **0.159.2**.
+Checked 2026-12-16. The latest stable OpenAI Codex CLI release and npm
+`@openai/codex@latest` both resolve to **0.178.0**; the local PATH CLI is
+0.177.4. The switcher's minimum remains **0.159.2**.
 
 ## Relevant upstream updates
 
@@ -31,11 +31,13 @@ Checked 2026-12-01. The latest stable OpenAI Codex CLI release and npm
 - [0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0): realtime voice WebRTC, MCP OAuth races fixed, Windows atomic file replacement fixed.
 - [0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0): GPT-6.2 Sol (default) and Astra in the catalogs; TUI workspace on by default; `codex exec --remote <ADDR>`; `/rc` and `/remote`.
 - [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0): `codex exec resume` restores saved sandbox permissions and working directory; provider errors name the API spend limit reached; Code Mode uses gRPC.
+- [0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0), [0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0), [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0), [0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0), [0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0), [0.178.0](https://github.com/openai/codex/releases/tag/rust-v0.178.0).
+- 0.173.0 - 0.178.0: see the section below for what matters to the switcher
 - The [official product changelog](https://learn.chatgpt.com/docs/changelog) announces GPT-6.1 Sol Ultrafast on 2026-10-08. Availability depends on plan and workspace settings; this update does not force a model or service tier.
 
 ## Repository changes
 
-The transport fallback and `doctor.aligned_version` use 0.172.0. A detected
+The transport fallback and `doctor.aligned_version` use 0.178.0. A detected
 CLI version still supplies the HTTP client version; the fallback applies only
 when the version cannot be determined. Launch still rejects versions below
 0.159.2 and unknown versions.
@@ -57,7 +59,7 @@ The token-data, auth-header, OAuth client, device-code login, backend usage
 client, rate-limit parser and rate-limit payload/window source files are
 unchanged between these tags. Auth storage changes add keyring diagnostics
 and telemetry; no changed serialized `auth.json` token fields were found.
-The weekly health workflow now watches for releases beyond minor 163.
+The weekly health workflow now watches for releases beyond minor 178.
 
 ### 0.162.1 -> 0.163.0 (2026-10-21)
 
@@ -120,6 +122,40 @@ unchanged. Nothing the switcher depends on changed:
   0.172.0's `--help`.
 - Catalog structs only add optional, serde-defaulted fields
   (`multi_agent_tools_in_code_mode`, `daybreak_availability`).
+
+### 0.172.0 -> 0.178.0 (2026-12-16)
+
+Tags `3d86e43b` -> `1009efd5`. `codex-rs/models-manager/prompt.md` is
+byte-identical. Nothing the switcher depends on broke:
+
+- `TokenData` and the `auth.json` root fields (`auth_mode`, `OPENAI_API_KEY`,
+  `tokens`, `last_refresh`) are unchanged. Codex can now keep several native
+  logins in one `auth.json`: an optional `session` object and an
+  `other_sessions` array sit beside the active (flattened) login. The
+  switcher reads and writes `auth.json` as a JSON value, so both survive a
+  switch; a profile copied in replaces them together with the active login.
+- File storage is still the default. Atomic replace, `<CODEX_HOME>/auth.lock`
+  and the `auth.json.lock` sidecar are as in 0.172; a token refresh may now
+  also rotate an inactive saved login, never the account swapped in.
+- OAuth client id, issuer, `/oauth/token`, the refresh grant body and the
+  ChatGPT device-code endpoints are unchanged. Browser "add account" login
+  sends `prompt=select_account`.
+- `/wham/usage` request and window fields are unchanged; `PlanType` adds
+  `hc_consumption`, `law` and `finserv` (the switcher shows unknown plans by
+  their raw name).
+- Rollouts keep `sessions/YYYY/MM/DD/rollout-*.jsonl` with `session_meta`
+  first (`id`, `cwd`, `creator_account_id`); cold compression is unchanged
+  (files older than 7 days). `resume --last` stays account-scoped;
+  `resume <SESSION_ID>` still resumes by thread id.
+- The catalog removes `ModelInfo.web_search_provider` (the switcher never
+  wrote it) and adds only optional fields; `shell_type: "shell_command"` is
+  now an alias of `unified_exec` and still parses.
+- CLI: `resume [SESSION_ID]`, `resume --last`, `--no-daemon`,
+  `app-server daemon restart|version` and `exec` are present in 0.178.0's
+  `--help`; `apply` and `cloud` were removed upstream (unused here).
+- Live with npm `@openai/codex@0.178.0` on PATH: `doctor` (then
+  `above_baseline_unverified`), `launch <profile> -- exec "Reply with exactly: ok"
+  (printed `ok`, exit 0), `auto --once --dry-run` and `list --force` all fine.
 
 ## Validation
 
