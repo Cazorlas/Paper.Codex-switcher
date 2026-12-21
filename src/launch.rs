@@ -639,12 +639,7 @@ fn codex_syntax_indices(args: &[String]) -> Vec<usize> {
         }
         images = matches!(arg.as_str(), "-i" | "--image");
         indices.push(index);
-        skip_next = !arg.contains('=')
-            && (resume_option_takes_value(arg)
-                || matches!(
-                    arg.as_str(),
-                    "--color" | "--output-schema" | "--output-last-message" | "-o"
-                ));
+        skip_next = !arg.contains('=') && resume_option_takes_value(arg);
     }
     indices
 }
@@ -1367,6 +1362,13 @@ fn resume_option_takes_value(arg: &str) -> bool {
         "--ask-for-approval",
         "--enable",
         "--disable",
+        "--env",
+        "--thread-source",
+        "--cyber-access-program",
+        "--color",
+        "--output-schema",
+        "--output-last-message",
+        "-o",
     ]
     .iter()
     .any(|option| arg == *option || arg.starts_with(&format!("{option}=")))
@@ -1891,6 +1893,20 @@ mod tests {
         ]
         .map(str::to_string);
         assert_eq!(resume_positional_indices(&args, 0), vec![14, 15]);
+
+        for option in [
+            "--env",
+            "--thread-source",
+            "--cyber-access-program",
+            "--color",
+            "--output-schema",
+            "--output-last-message",
+            "-o",
+        ] {
+            let args = ["exec", option, "value", "resume", option, "value", "id"].map(str::to_string);
+            assert_eq!(resume_positional_indices(&args, 3), vec![6], "{option}");
+            assert_eq!(super::codex_subcommand_index(&args[1..]), Some(2), "{option}");
+        }
 
         let separated = ["resume", "--", "--last", "prompt"].map(str::to_string);
         assert!(!resume_flag_before_separator(&separated, 0, "--last"));

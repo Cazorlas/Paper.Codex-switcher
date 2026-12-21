@@ -11,7 +11,8 @@ Rechecked on 2026-10-14 against `rust-v0.162.1`, commit
 `092d3acd6bec3e3a14bdc7e7a2810ab628ab759d`, and on 2026-10-21 against
 `rust-v0.163.0`, commit `83086188ae0614bd882818ff1aa23f3194962012`, and on 2026-11-19 against
 `rust-v0.170.0`, commit `29eb79e9866b3262a777fdf8195c1b9e63684c91`, and on 2026-12-01 against
-`rust-v0.172.0`, commit `3d86e43b075adeba2193ec5c22ac92f55afd82e6`, and on 2026-12-16 against `rust-v0.178.0`, commit `1009efd55b938f3e7c7e04d2ca19e4e54b2d389d`; the prompt is unchanged.
+`rust-v0.172.0`, commit `3d86e43b075adeba2193ec5c22ac92f55afd82e6`, and on 2026-12-16 against `rust-v0.178.0`, commit `1009efd55b938f3e7c7e04d2ca19e4e54b2d389d`, and on 2026-12-22 against
+`rust-v0.179.0`, commit `def35dcf1e9d26e96d542cbe87d9db15d088cb6b`; the prompt is unchanged.
 The upstream repository distributes this file under the
 Apache License, Version 2.0; see [`LICENSE`](LICENSE). The instruction text is
 included unchanged and supplies the default template for generated provider

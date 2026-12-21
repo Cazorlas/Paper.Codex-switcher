@@ -2,7 +2,7 @@
 title: Codex compatibility
 type: reference
 created: 2026-10-14
-updated: 2026-12-16
+updated: 2026-12-22
 sources:
   - code: src/codex_compat.rs
   - code: assets/upstream-codex/NOTICE.md
@@ -12,9 +12,9 @@ verified_at: 24021f6
 
 # Codex compatibility
 
-Checked 2026-12-16. The latest stable OpenAI Codex CLI release and npm
-`@openai/codex@latest` both resolve to **0.178.0**; the local PATH CLI is
-0.177.4. The switcher's minimum remains **0.159.2**.
+Checked 2026-12-22. The latest stable OpenAI Codex CLI release and npm
+`@openai/codex@latest` both resolve to **0.179.0**; the local PATH CLI is
+0.179.0. The switcher's minimum remains **0.159.2**.
 
 ## Relevant upstream updates
 
@@ -33,11 +33,12 @@ Checked 2026-12-16. The latest stable OpenAI Codex CLI release and npm
 - [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0): `codex exec resume` restores saved sandbox permissions and working directory; provider errors name the API spend limit reached; Code Mode uses gRPC.
 - [0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0), [0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0), [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0), [0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0), [0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0), [0.178.0](https://github.com/openai/codex/releases/tag/rust-v0.178.0).
 - 0.173.0 - 0.178.0: see the section below for what matters to the switcher
+- [0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0): TUI navigation and Cloud task fixes, separate approval for unsandboxed retries, HTTP connection reuse. No auth, token or usage-client contract change.
 - The [official product changelog](https://learn.chatgpt.com/docs/changelog) announces GPT-6.1 Sol Ultrafast on 2026-10-08. Availability depends on plan and workspace settings; this update does not force a model or service tier.
 
 ## Repository changes
 
-The transport fallback and `doctor.aligned_version` use 0.178.0. A detected
+The transport fallback and `doctor.aligned_version` use 0.179.0. A detected
 CLI version still supplies the HTTP client version; the fallback applies only
 when the version cannot be determined. Launch still rejects versions below
 0.159.2 and unknown versions.
@@ -59,7 +60,7 @@ The token-data, auth-header, OAuth client, device-code login, backend usage
 client, rate-limit parser and rate-limit payload/window source files are
 unchanged between these tags. Auth storage changes add keyring diagnostics
 and telemetry; no changed serialized `auth.json` token fields were found.
-The weekly health workflow now watches for releases beyond minor 178.
+The weekly health workflow now watches for releases beyond minor 179.
 
 ### 0.162.1 -> 0.163.0 (2026-10-21)
 
@@ -156,6 +157,33 @@ byte-identical. Nothing the switcher depends on broke:
 - Live with npm `@openai/codex@0.178.0` on PATH: `doctor` (then
   `above_baseline_unverified`), `launch <profile> -- exec "Reply with exactly: ok"
   (printed `ok`, exit 0), `auto --once --dry-run` and `list --force` all fine.
+
+### 0.178.0 -> 0.179.0 (2026-12-22)
+
+Tags `1009efd5` -> `def35dcf`. `codex-rs/models-manager/prompt.md`,
+`login/src/token_data.rs`, `login/src/auth/storage.rs` and
+`codex-rs/backend-client` have no changes. Nothing the switcher depends on
+broke:
+
+- The `codex-rs/login` changes cover HTTP client reuse, workspace routing and
+  provider gateway sign-in (device login preferred when no browser is
+  available), not the ChatGPT login the switcher uses.
+- Rollouts: the `session_meta` fields are unchanged; only when Git info is
+  collected moved. Moved archives are now repaired in the state database.
+- The catalog only adds optional, serde-defaulted fields
+  (`defer_skill_tools`, `short_skill_tool_descriptions`,
+  `defer_environment_context`, `async_compaction`).
+- CLI: `resume [SESSION_ID]`, `resume --last`, `--no-daemon` and
+  `app-server daemon restart|version` are present in `--help`. `codex update`
+  may now also update and restart the managed background server.
+  No new root, `exec` or `resume` option takes a value. The launch parser
+  now also skips the values of the older `--env`, `--thread-source`,
+  `--cyber-access-program`, `--color`, `--output-schema` and `-o` when it
+  looks for the `resume` thread id.
+- Live with Codex 0.179.0 on PATH and switcher 1.0.27: `doctor`
+  (`above_baseline_unverified`), `launch <profile> -- exec` (printed `ok`,
+  exit 0, `auth.json` unchanged afterwards), `auto --once --dry-run` and
+  `list --force` all fine. An account swap was not exercised.
 
 ## Validation
 
