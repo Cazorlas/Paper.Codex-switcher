@@ -62,7 +62,7 @@ owo-colors = "4"
 tar = "0.4"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 libc = "0.2"
-rpassword = "7"
+rpassword = "8"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "=0.101.0", features = [
